@@ -232,7 +232,7 @@ SEGS = [
     ("shot", REFU, "⑪ 实体不在图谱中 → 主动拒答，不生成无依据答案", 1.04, 4.0),
     ("stats", None, None, 1.0, 4.6),
     ("card", ("谢谢观看", "让每一个结论都可追溯到具体的三元组",
-              "github.com/待填写/kgpathsearch"), None, 1.0, 2.8),
+              "github.com/123133414/kgpathsearch"), None, 1.0, 2.8),
 ]
 
 

@@ -104,22 +104,15 @@ python dump_errors.py --hop 3 --n 500 --show 5                          # H@1 �
 | GET | `/api/samples?hop=2` | 取一条示例问题 |
 | POST | `/api/query` | 请求体 `{"question": "...", "top_k": 5}`，返回答案排序、候选骨架、证据链 |
 
-## 提交到 GitHub
+## 仓库地址
 
-论文封面与 DEMO 视频中的仓库地址仍是占位符，正式提交前需替换为真实地址：
+代码、数据与论文已托管在：
 
-```bash
-cd 人工智能期末课程论文_郑彦翔
-git init
-git add .
-git commit -m "KGPathSearch: 面向知识图谱多跳问答的语义引导混合路径搜索"
-git branch -M main
-git remote add origin https://github.com/<你的用户名>/kgpathsearch.git
-git push -u origin main
-```
+**https://github.com/123133414/kgpathsearch**
 
-推送后，把 `01_论文/*.docx`、`*.pdf` 封面里的 `https://github.com/（待填写）/kgpathsearch`
-改为真实地址并重新导出 PDF；DEMO 视频结尾卡同理（改 `02_代码/make_video.py` 中 `SEGS` 末段的 `footer` 后重新运行）。
+论文封面与 DEMO 视频结尾卡中的地址均为该仓库。本地为 `main` 分支，作者 `123133414`。
+若需重新推送，先把 `02_代码/build_paper.py` 与 `02_代码/make_video.py` 中的地址改成本仓库，
+再依次运行 `build_paper.py`（导出 docx）、Word 另存 PDF、`make_video.py`（重新合成视频）。
 
 ## 说明与局限
 

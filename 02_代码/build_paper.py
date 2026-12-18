@@ -312,7 +312,7 @@ def main():
         "name": "郑彦翔",
         "sid": "202425310726",
         "teacher": "王美华    职称  副教授",
-        "github": "https://github.com/（待填写）/kgpathsearch",
+        "github": "https://github.com/123133414/kgpathsearch",
         "journal": "《计算机应用研究》",
         "date": "2026 年 1 月 10 日",
     }
