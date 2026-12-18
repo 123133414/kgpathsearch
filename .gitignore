@@ -14,3 +14,6 @@ desktop.ini
 # 编辑器
 .vscode/
 .idea/
+
+# 学习通上传用的本地压缩包，不入仓库
+提交用_代码.zip
