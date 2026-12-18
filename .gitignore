@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 演示视频与临时截图不入仓库（体积大，随论文单独提交）
+04_演示/*.mp4
+04_演示/_*.png
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 编辑器
+.vscode/
+.idea/

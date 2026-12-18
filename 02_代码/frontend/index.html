@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KGPathSearch · 知识图谱多跳推理演示系统</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">KG</span>
+      <div class="brand-text">
+        <h1>KGPathSearch</h1>
+        <p>混合路径搜索 · 多跳推理与证据链可视化</p>
+      </div>
+    </div>
+    <div class="stats" id="stats">
+      <span class="stat"><b>--</b> 三元组</span>
+      <span class="stat"><b>--</b> 实体</span>
+      <span class="stat"><b>--</b> 关系</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel query-panel">
+      <div class="panel-head">
+        <h2>提问</h2>
+        <div class="hops" id="hops">
+          <button data-hop="1">1 跳</button>
+          <button data-hop="2" class="active">2 跳</button>
+          <button data-hop="3">3 跳</button>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <input id="question" type="text" spellcheck="false"
+               placeholder="例如：which person directed the movies starred by [John Krasinski]" />
+        <button id="run" class="primary">推理</button>
+      </div>
+
+      <div class="hint-row">
+        <button id="sample" class="ghost">换一个示例问题</button>
+        <span class="hint">实体请用方括号标注，如 <code>[Tom Hanks]</code></span>
+      </div>
+    </section>
+
+    <section class="panel meta-panel" id="metaPanel" hidden>
+      <div class="chips">
+        <span class="chip" id="chipTopic">主题实体：—</span>
+        <span class="chip" id="chipLatency">耗时：—</span>
+        <span class="chip" id="chipSkeleton">骨架搜索：—</span>
+      </div>
+    </section>
+
+    <section class="panel" id="refusePanel" hidden>
+      <div class="refuse">
+        <div class="refuse-title">已拒答</div>
+        <p id="refuseText">知识图谱中没有可支撑的推理路径，系统拒绝生成无依据的答案。</p>
+      </div>
+    </section>
+
+    <div class="columns" id="resultArea" hidden>
+      <section class="panel answers-panel">
+        <div class="panel-head">
+          <h2>答案排序</h2>
+          <span class="sub" id="answerCount">Top 5</span>
+        </div>
+        <ul class="answers" id="answers"></ul>
+      </section>
+
+      <section class="panel skeleton-panel">
+        <div class="panel-head">
+          <h2>候选关系骨架</h2>
+          <span class="sub">MCTS + GA</span>
+        </div>
+        <ul class="skeletons" id="skeletons"></ul>
+      </section>
+    </div>
+
+    <section class="panel paths-panel" id="pathsPanel" hidden>
+      <div class="panel-head">
+        <h2>推理证据链</h2>
+        <span class="sub">每条答案都由真实三元组路径支撑</span>
+      </div>
+      <div class="paths" id="paths"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>《人工智能》期末课程论文 · 郑彦翔 202425310726</span>
+    <span id="footerTip">零依赖后端 · 单核 QPS ≈ 150</span>
+  </footer>
+
+  <!-- 演示模式下显示的字幕条（录屏用，正常访问不出现） -->
+  <div id="demoCaption" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
